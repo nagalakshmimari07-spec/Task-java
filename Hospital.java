@@ -9,28 +9,22 @@ class Node {
 }
 class LinkedList{
     Node head;
-    void insertAtBeginning(int id) {
+    void insertAtBeginning(int id){
         Node newNode = new Node(id);
-
         newNode.next = head;
         head = newNode;
-
         System.out.println("Student Registered Successfully");
     }
-
-
-    void insertAtEnd(int id) {
-        Node newNode = new Node(id);
-
-        if (head == null) {
-            head = newNode;
-        } else {
-            Node temp = head;
-
-            while (temp.next != null) {
-                temp = temp.next;
+    void insertAtEnd(int id){
+        Node newNode=new Node(id);
+        if(head==null){
+            head=newNode;
+        } 
+        else{
+            Node temp=head;
+            while(temp.next != null){
+                temp=temp.next;
             }
-
             temp.next = newNode;
         }
 
