@@ -1,19 +1,14 @@
 import java.util.Scanner;
-
 class Node {
     int data;
     Node next;
-
     Node(int data) {
         this.data = data;
         next = null;
     }
 }
-
-class LinkedList {
+class LinkedList{
     Node head;
-
-    
     void insertAtBeginning(int id) {
         Node newNode = new Node(id);
 
