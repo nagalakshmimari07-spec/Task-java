@@ -1,59 +1,101 @@
-import java.util.Scanner;
 
-public class Main{
+class Node {
+    int data;
+    Node prev;
+    Node next;
 
-    public static int factorial(int n) {
-        if (n == 0 || n == 1)
-            return 1;
-
-        return n * factorial(n - 1);
+    Node(int data) {
+        this.data = data;
+        this.prev = null;
+        this.next = null;
     }
+}
+
+class DoublyLinkedList {
+
+    Node head;
+    Node tail;
+    void insertAtEnd(int data) {
+
+        Node newNode = new Node(data);
+
+        if (head == null) {
+            head = tail = newNode;
+        } else {
+            tail.next = newNode;
+            newNode.prev = tail;
+            tail = newNode;
+        }
+    }
+
+
+    void insertAtBeginning(int data) {
+
+        Node newNode = new Node(data);
+
+        if (head == null) {
+            head = tail = newNode;
+        } else {
+            newNode.next = head;
+            head.prev = newNode;
+            head = newNode;
+        }
+    }
+    void search(int value) {
+
+        Node temp = head;
+
+        while (temp != null) {
+
+            if (temp.data == value) {
+                System.out.println("Element Found");
+                return;
+            }
+
+            temp = temp.next;
+        }
+
+        System.out.println("Element Not Found");
+    }
+    void displayForward() {
+
+        Node temp = head;
+
+        while (temp != null) {
+            System.out.println(temp.data);
+            temp = temp.next;
+        }
+    }
+    void displayBackward() {
+
+        Node temp = tail;
+
+        while (temp != null) {
+            System.out.println(temp.data);
+            temp = temp.prev;
+        }
+    }
+}
+
+public class Main {
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        DoublyLinkedList list = new DoublyLinkedList();
 
-        System.out.println("Enter a positive number:");
-        int n = sc.nextInt();
+        list.insertAtBeginning(20);
+        list.insertAtBeginning(10);
 
-        int temp = n;
-        int sum = 0, reverse = 0, count = 0;
+        list.insertAtEnd(30);
+        list.insertAtEnd(40);
 
-        while (temp > 0) {
-            int digit = temp % 10;
-            sum += digit;
-            count++;
-            temp /= 10;
-        }
+        System.out.println("Forward Display:");
+        list.displayForward();
 
-        temp = n;
-        while (temp > 0) {
-            int digit = temp % 10;
-reverse = reverse * 10 + digit;
-temp /= 10;
-}        
-int arm = 0;
-temp = n;
-while (temp > 0) {
-int digit = temp % 10;
-arm += (int) Math.pow(digit, count);
-temp /= 10;
+        System.out.println("Backward Display:");
+        list.displayBackward();
+
+        System.out.println("Searching 30:");
+        list.search(30);
+    }
 }
-boolean palindrome = (n == reverse);
-boolean Armstrong = (n == arm);
-boolean prime = true;
-System.out.println("Number Analysis:");
-System.out.println("Original Number: " + n);
-System.out.println("Sum of Digits: " + sum);
-System.out.println("Reverse Number: " + reverse);
-System.out.println("Digit Count: " + count);
-System.out.println("Palindrome: " + (palindrome ? "Yes" : "No"));
-System.out.println("Armstrong: " + (Armstrong ? "Yes" : "No"));
-System.out.println("Prime Number: " + (prime ? "Yes" : "No"));
-System.out.println("Factorial of Digit Sum: " + factorial(sum));
-sc.close();
-}
-}
-
-
-
